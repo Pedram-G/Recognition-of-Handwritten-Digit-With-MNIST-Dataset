@@ -145,6 +145,17 @@ pyproject.toml        Package metadata, entry points, Ruff configuration
 - MNIST is a saturated benchmark; this project is an architecture ablation
   study, not a state-of-the-art claim.
 
+## References
+
+- Siddique, F., Sakib, S., & Siddique, M. A. B. "Recognition of
+  Handwritten Digit using Convolutional Neural Network in Python with
+  Tensorflow and Comparison of Performance for Various Hidden Layers."
+  International University of Business Agriculture and Technology,
+  Dhaka, Bangladesh. The architecture variants compared here follow
+  this article.
+- LeCun, Y., Cortes, C., & Burges, C. J. C. "The MNIST Database of
+  Handwritten Digits." http://yann.lecun.com/exdb/mnist/
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
