@@ -36,7 +36,7 @@ dropout, and the presence of a dense hidden layer:
 
 Measured on 2026-12-29 with the fixed code (normalized inputs, corrected
 reporting), running the full protocol:
-`python Main.py --epochs 15 --batch-size 100 --seed 42 --output-dir ../results`.
+`mnist-train --epochs 15 --batch-size 100 --seed 42 --output-dir results`.
 
 Environment: Python 3.12.3, TensorFlow 2.22.1 with Keras 3.16.0
 (TensorFlow backend), NumPy 2.3.5, Matplotlib 3.11.2, CPU only
@@ -60,32 +60,82 @@ parameters of the single-pool variants; case 6 had the best validation
 accuracy (99.19%). Removing dropout (cases 3–5) consistently hurt
 generalization despite higher final training accuracy.
 
+![Training and validation accuracy by model case](results/training_history.png)
+
+### Best model
+
+Case 2 was retrained on its own with the same protocol (test accuracy
+99.20%, test loss 0.0271) and saved as
+[`results/best_model.keras`](results/best_model.keras) for inference.
+Its test-set confusion matrix and per-class precision/recall/F1 are in
+[`results/classification_report.json`](results/classification_report.json)
+(macro-average F1 0.9919; the weakest digit is 9, with 98.02% recall —
+most often confused with 4):
+
+![Confusion matrix of the best model on the test set](results/confusion_matrix.png)
+
 ## How to run
 
+Install the package (editable) from the repository root:
+
 ```bash
-pip install -r requirements.txt
-cd 02-Implementation
-python Main.py --epochs 15 --batch-size 100 --seed 42
+pip install -e .
+```
+
+Train and compare all six architectures:
+
+```bash
+mnist-train --epochs 15 --batch-size 100 --seed 42 --output-dir results
 ```
 
 Useful options: `--validation-split`, `--output-dir`. Run
-`python Main.py --help` for details.
+`mnist-train --help` for details. (`python -m mnist_cnn.train` works too.)
+
+To retrain only the best architecture (case 2), save it as
+`results/best_model.keras`, and regenerate the confusion matrix and
+per-class classification report:
+
+```bash
+mnist-train-best --epochs 15 --batch-size 100 --seed 42 --output-dir results
+```
+
+To predict the digit in an image with the saved model (add `--invert`
+for dark ink on light paper, since MNIST digits are light on dark):
+
+```bash
+mnist-predict path/to/digit.png
+mnist-predict path/to/digit.png --invert
+```
 
 ## Tests
 
 ```bash
-pip install pytest
+pip install -e ".[dev]"
 pytest
+ruff check .
+ruff format --check .
 ```
+
+Linting/formatting use [Ruff](https://docs.astral.sh/ruff/) (configured in
+`pyproject.toml`); `.pre-commit-config.yaml` runs the same checks on
+commit, and Dependabot keeps dependencies and GitHub Actions up to date.
 
 ## Repository structure
 
 ```text
-01-Reference Paper/   Reference article
-02-Implementation/    LoadData, CreateModel, PlotHistory, PrintResult, Main
-03-Figures/           Figures from the original run (historical)
-results/              Measured results (CSV/JSON) and accuracy curves
-tests/                Unit tests for preprocessing and result reporting
+src/mnist_cnn/        Installable package
+  data.py             MNIST loading and preprocessing
+  models.py           The six CNN architectures
+  train.py            Train and compare all six cases (mnist-train)
+  train_best.py       Retrain case 2 and save it (mnist-train-best)
+  evaluate.py         Confusion matrix and per-class report
+  predict.py          Predict a digit from an image (mnist-predict)
+  plotting.py         Training-history plots
+  reporting.py        Result tables and CSV/JSON output
+results/              Measured results (CSV/JSON), accuracy curves,
+                      confusion matrix, classification report, best model
+tests/                Unit tests for preprocessing, metrics and reporting
+pyproject.toml        Package metadata, entry points, Ruff configuration
 ```
 
 ## Notes and limitations
@@ -94,9 +144,6 @@ tests/                Unit tests for preprocessing and result reporting
   reproducible on the same environment, not bit-identical across machines.
 - MNIST is a saturated benchmark; this project is an architecture ablation
   study, not a state-of-the-art claim.
-- Figures in `03-Figures/` are historical, from the original run before the
-  input-normalization and reporting fixes; the Results section above and
-  `results/` hold the current numbers.
 
 ## License
 

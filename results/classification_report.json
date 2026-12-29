@@ -1,0 +1,201 @@
+{
+  "model": "case_2",
+  "architecture": "2 conv blocks, pool each block, dropout 0.25/0.5, dense 128",
+  "protocol": {
+    "epochs": 15,
+    "batch_size": 100,
+    "seed": 42,
+    "validation_split": 0.2
+  },
+  "test_loss": 0.0271,
+  "accuracy": 0.992,
+  "per_class": {
+    "0": {
+      "precision": 0.9879,
+      "recall": 0.999,
+      "f1_score": 0.9934,
+      "support": 980
+    },
+    "1": {
+      "precision": 0.9939,
+      "recall": 0.9982,
+      "f1_score": 0.996,
+      "support": 1135
+    },
+    "2": {
+      "precision": 0.9942,
+      "recall": 0.9903,
+      "f1_score": 0.9922,
+      "support": 1032
+    },
+    "3": {
+      "precision": 0.9941,
+      "recall": 0.9931,
+      "f1_score": 0.9936,
+      "support": 1010
+    },
+    "4": {
+      "precision": 0.9879,
+      "recall": 0.998,
+      "f1_score": 0.9929,
+      "support": 982
+    },
+    "5": {
+      "precision": 0.991,
+      "recall": 0.9865,
+      "f1_score": 0.9888,
+      "support": 892
+    },
+    "6": {
+      "precision": 0.9948,
+      "recall": 0.9916,
+      "f1_score": 0.9932,
+      "support": 958
+    },
+    "7": {
+      "precision": 0.9846,
+      "recall": 0.9932,
+      "f1_score": 0.9889,
+      "support": 1028
+    },
+    "8": {
+      "precision": 0.9959,
+      "recall": 0.9887,
+      "f1_score": 0.9923,
+      "support": 974
+    },
+    "9": {
+      "precision": 0.996,
+      "recall": 0.9802,
+      "f1_score": 0.988,
+      "support": 1009
+    }
+  },
+  "macro_average": {
+    "precision": 0.992,
+    "recall": 0.9919,
+    "f1_score": 0.9919
+  },
+  "confusion_matrix": [
+    [
+      979,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1133,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1022,
+      0,
+      1,
+      0,
+      1,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1003,
+      0,
+      3,
+      0,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      980,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      1,
+      5,
+      0,
+      880,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      4,
+      2,
+      0,
+      0,
+      1,
+      1,
+      950,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      3,
+      0,
+      1,
+      0,
+      0,
+      1021,
+      0,
+      1
+    ],
+    [
+      4,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      963,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      0,
+      8,
+      3,
+      0,
+      4,
+      1,
+      989
+    ]
+  ]
+}
