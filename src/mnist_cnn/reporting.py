@@ -22,7 +22,7 @@ def build_results_rows(histories, test_results, models, descriptions, batch_size
     """Build one result dict per model case."""
     rows = []
     for index, (history, test, model) in enumerate(
-        zip(histories, test_results, models), start=1
+        zip(histories, test_results, models, strict=True), start=1
     ):
         metrics = history.history
         best_val_epoch, best_val_acc = _best_epoch(metrics["val_accuracy"])
@@ -86,6 +86,6 @@ def save_results(rows, output_dir):
     return csv_path, json_path
 
 
-def Print_Result(rows):
+def print_result(rows):
     """Print the summary table (rows from build_results_rows)."""
     print(format_results_table(rows))

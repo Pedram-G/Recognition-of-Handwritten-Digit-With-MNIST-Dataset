@@ -5,4 +5,9 @@ __pycache__/
 venv/
 *.h5
 *.keras
+# ...except the trained best model, which Predict.py loads.
+!results/best_model.keras
 .DS_Store
+*.egg-info/
+build/
+dist/

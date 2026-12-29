@@ -86,14 +86,10 @@ def build_model(name, config):
     return model
 
 
-def Create_Models(verbose=False):
-    """Return the six compiled models, in case order (original API)."""
+def create_models(verbose=False):
+    """Return the six compiled models, in case order."""
     models = [build_model(name, cfg) for name, cfg in ARCHITECTURES.items()]
     if verbose:
         for model in models:
             model.summary()
     return models
-
-
-# Snake-case alias for new code.
-create_models = Create_Models

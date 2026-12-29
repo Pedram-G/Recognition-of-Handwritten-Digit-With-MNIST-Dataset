@@ -14,17 +14,15 @@ def preprocess_images(images):
     """
     images = np.asarray(images)
     if images.ndim != 3 or images.shape[1:] != IMAGE_SHAPE[:2]:
-        raise ValueError(
-            f"Expected images with shape (N, 28, 28), got {images.shape}."
-        )
+        raise ValueError(f"Expected images with shape (N, 28, 28), got {images.shape}.")
     return images.reshape(-1, *IMAGE_SHAPE).astype("float32") / 255.0
 
 
-def Load_Data():
+def load_data():
     """Load MNIST and return normalized images and one-hot labels.
 
     Returns:
-        (X_train, X_test, Y_train, Y_test), matching the original API.
+        (X_train, X_test, Y_train, Y_test), matching the original return order.
         The test set is kept separate from training/validation.
     """
     # Imported lazily so preprocessing can be unit-tested without Keras.
@@ -39,7 +37,3 @@ def Load_Data():
     Y_test = to_categorical(test_labels, num_classes=NUM_CLASSES)
 
     return X_train, X_test, Y_train, Y_test
-
-
-# Snake-case alias for new code.
-load_data = Load_Data

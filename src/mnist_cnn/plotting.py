@@ -8,7 +8,7 @@ matplotlib.use("Agg")  # headless-safe: figures are saved, not shown
 import matplotlib.pyplot as plt  # noqa: E402
 
 
-def Plot_History(net_history, output_path=None):
+def plot_history(net_history, output_path=None):
     """Plot accuracy curves; save to output_path if given, else show."""
     count = len(net_history)
     cols = 2
