@@ -32,6 +32,34 @@ dropout, and the presence of a dense hidden layer:
   are printed and saved as `results/results.csv` and `results/results.json`,
   with accuracy curves in `results/training_history.png`.
 
+## Results
+
+Measured on 2026-12-29 with the fixed code (normalized inputs, corrected
+reporting), running the full protocol:
+`python Main.py --epochs 15 --batch-size 100 --seed 42 --output-dir ../results`.
+
+Environment: Python 3.12.3, TensorFlow 2.22.1 with Keras 3.16.0
+(TensorFlow backend), NumPy 2.3.5, Matplotlib 3.11.2, CPU only
+(AMD EPYC 9D25, 4 vCPUs), seed 42, 15 epochs, batch size 100,
+validation split 0.2. Total training time was about 44 minutes.
+Raw outputs are committed in [`results/`](results/) (`results.csv`,
+`results.json`, `training_history.png`).
+
+| Case | Architecture | Params | Best val acc % | Test loss | Test acc % |
+|------|--------------|-------:|---------------:|----------:|-----------:|
+| 1 | 2 conv blocks, 1 pool, dropout 0.25/0.5, dense 128 | 1,199,882 | 99.12 | 0.0334 | 99.10 |
+| 2 | 2 conv blocks, pool each block, dropout 0.25/0.5, dense 128 | 225,034 | 99.15 | 0.0247 | 99.20 |
+| 3 | 2 conv blocks, 1 pool, no dropout, dense 128 | 1,199,882 | 99.03 | 0.0442 | 99.01 |
+| 4 | 2 conv blocks, pool each block, no dropout, dense 128 | 225,034 | 98.96 | 0.0448 | 98.89 |
+| 5 | 2 conv blocks, 1 pool, no dropout, no dense hidden layer | 110,986 | 98.68 | 0.0614 | 98.75 |
+| 6 | 2 conv blocks, pool each block, dense 128, dropout 0.25 | 225,034 | 99.19 | 0.0261 | 99.14 |
+
+Case 2 (pooling after each conv block, dropout 0.25/0.5) reached the best
+test accuracy (99.20%) and lowest test loss with about one fifth of the
+parameters of the single-pool variants; case 6 had the best validation
+accuracy (99.19%). Removing dropout (cases 3–5) consistently hurt
+generalization despite higher final training accuracy.
+
 ## How to run
 
 ```bash
@@ -55,7 +83,8 @@ pytest
 ```text
 01-Reference Paper/   Reference article
 02-Implementation/    LoadData, CreateModel, PlotHistory, PrintResult, Main
-03-Figures/           Figures from the original run
+03-Figures/           Figures from the original run (historical)
+results/              Measured results (CSV/JSON) and accuracy curves
 tests/                Unit tests for preprocessing and result reporting
 ```
 
@@ -65,8 +94,9 @@ tests/                Unit tests for preprocessing and result reporting
   reproducible on the same environment, not bit-identical across machines.
 - MNIST is a saturated benchmark; this project is an architecture ablation
   study, not a state-of-the-art claim.
-- Earlier figures in `03-Figures/` come from the original run, before input
-  normalization and the reporting fixes; rerun `Main.py` for current numbers.
+- Figures in `03-Figures/` are historical, from the original run before the
+  input-normalization and reporting fixes; the Results section above and
+  `results/` hold the current numbers.
 
 ## License
 

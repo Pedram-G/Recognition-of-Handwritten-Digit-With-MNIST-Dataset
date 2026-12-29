@@ -1,0 +1,80 @@
+[
+  {
+    "case": 1,
+    "model": "case_1",
+    "architecture": "2 conv blocks, 1 pool, dropout 0.25/0.5, dense 128",
+    "parameters": 1199882,
+    "batch_size": 100,
+    "best_val_epoch": 15,
+    "best_val_accuracy_pct": 99.12,
+    "final_train_accuracy_pct": 99.41,
+    "final_val_accuracy_pct": 99.12,
+    "test_loss": 0.0334,
+    "test_accuracy_pct": 99.1
+  },
+  {
+    "case": 2,
+    "model": "case_2",
+    "architecture": "2 conv blocks, pool each block, dropout 0.25/0.5, dense 128",
+    "parameters": 225034,
+    "batch_size": 100,
+    "best_val_epoch": 15,
+    "best_val_accuracy_pct": 99.15,
+    "final_train_accuracy_pct": 99.1,
+    "final_val_accuracy_pct": 99.15,
+    "test_loss": 0.0247,
+    "test_accuracy_pct": 99.2
+  },
+  {
+    "case": 3,
+    "model": "case_3",
+    "architecture": "2 conv blocks, 1 pool, no dropout, dense 128",
+    "parameters": 1199882,
+    "batch_size": 100,
+    "best_val_epoch": 13,
+    "best_val_accuracy_pct": 99.03,
+    "final_train_accuracy_pct": 99.89,
+    "final_val_accuracy_pct": 98.86,
+    "test_loss": 0.0442,
+    "test_accuracy_pct": 99.01
+  },
+  {
+    "case": 4,
+    "model": "case_4",
+    "architecture": "2 conv blocks, pool each block, no dropout, dense 128",
+    "parameters": 225034,
+    "batch_size": 100,
+    "best_val_epoch": 15,
+    "best_val_accuracy_pct": 98.96,
+    "final_train_accuracy_pct": 99.86,
+    "final_val_accuracy_pct": 98.96,
+    "test_loss": 0.0448,
+    "test_accuracy_pct": 98.89
+  },
+  {
+    "case": 5,
+    "model": "case_5",
+    "architecture": "2 conv blocks, 1 pool, no dropout, no dense hidden layer",
+    "parameters": 110986,
+    "batch_size": 100,
+    "best_val_epoch": 15,
+    "best_val_accuracy_pct": 98.68,
+    "final_train_accuracy_pct": 99.91,
+    "final_val_accuracy_pct": 98.68,
+    "test_loss": 0.0614,
+    "test_accuracy_pct": 98.75
+  },
+  {
+    "case": 6,
+    "model": "case_6",
+    "architecture": "2 conv blocks, pool each block, dense 128, dropout 0.25",
+    "parameters": 225034,
+    "batch_size": 100,
+    "best_val_epoch": 15,
+    "best_val_accuracy_pct": 99.19,
+    "final_train_accuracy_pct": 99.63,
+    "final_val_accuracy_pct": 99.19,
+    "test_loss": 0.0261,
+    "test_accuracy_pct": 99.14
+  }
+]

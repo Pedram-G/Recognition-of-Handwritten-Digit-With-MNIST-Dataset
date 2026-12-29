@@ -1,0 +1,7 @@
+case,model,architecture,parameters,batch_size,best_val_epoch,best_val_accuracy_pct,final_train_accuracy_pct,final_val_accuracy_pct,test_loss,test_accuracy_pct
+1,case_1,"2 conv blocks, 1 pool, dropout 0.25/0.5, dense 128",1199882,100,15,99.12,99.41,99.12,0.0334,99.1
+2,case_2,"2 conv blocks, pool each block, dropout 0.25/0.5, dense 128",225034,100,15,99.15,99.1,99.15,0.0247,99.2
+3,case_3,"2 conv blocks, 1 pool, no dropout, dense 128",1199882,100,13,99.03,99.89,98.86,0.0442,99.01
+4,case_4,"2 conv blocks, pool each block, no dropout, dense 128",225034,100,15,98.96,99.86,98.96,0.0448,98.89
+5,case_5,"2 conv blocks, 1 pool, no dropout, no dense hidden layer",110986,100,15,98.68,99.91,98.68,0.0614,98.75
+6,case_6,"2 conv blocks, pool each block, dense 128, dropout 0.25",225034,100,15,99.19,99.63,99.19,0.0261,99.14
