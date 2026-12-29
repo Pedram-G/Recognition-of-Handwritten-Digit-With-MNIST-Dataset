@@ -1,20 +1,40 @@
-import matplotlib.pyplot as plt
+"""Plot training/validation accuracy for each model case."""
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")  # headless-safe: figures are saved, not shown
+import matplotlib.pyplot as plt  # noqa: E402
 
 
-def Plot_History(net_history):
-    
-    fig, axs = plt.subplots(3,2)
-    fig.suptitle('Models Acc and val_Acc')
-    
-    for i in range(len(net_history)):
-        if i%2 == 0 : j =0
-        else: j = 1 
-        axs[int(i/2),j].title.set_text('Model Case ' + str(i+1))
-        axs[int(i/2),j].set_ylabel('Accuracy')
-        axs[int(i/2),j].grid()
-        axs[int(i/2),j].plot(net_history[i].history['accuracy'], '-o')
-        axs[int(i/2),j].plot(net_history[i].history['val_accuracy'], '-o')
-        axs[int(i/2),j].legend(['acc', 'val_acc'])
-    
-    plt.show()
-    
+def Plot_History(net_history, output_path=None):
+    """Plot accuracy curves; save to output_path if given, else show."""
+    count = len(net_history)
+    cols = 2
+    rows = (count + cols - 1) // cols
+    fig, axs = plt.subplots(rows, cols, figsize=(10, 4 * rows), squeeze=False)
+    fig.suptitle("Training and validation accuracy by model case")
+
+    for i, history in enumerate(net_history):
+        ax = axs[i // cols][i % cols]
+        ax.set_title(f"Model case {i + 1}")
+        ax.set_xlabel("Epoch")
+        ax.set_ylabel("Accuracy")
+        ax.grid(True)
+        ax.plot(history.history["accuracy"], "-o", label="train")
+        ax.plot(history.history["val_accuracy"], "-o", label="validation")
+        ax.legend()
+
+    for j in range(count, rows * cols):
+        axs[j // cols][j % cols].axis("off")
+
+    fig.tight_layout()
+    if output_path is not None:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=150)
+    else:
+        plt.show()
+    plt.close(fig)
+    return output_path
