@@ -6,8 +6,6 @@ following the reference article
 [*Recognition of Handwritten Digit using Convolutional Neural Network in Python
 with TensorFlow and Comparison of Performance for Various Hidden Layers*](https://ieeexplore.ieee.org/abstract/document/8975496).
 
-[فارسی](README.fa.md)
-
 ## What is compared
 
 All six cases share the same backbone (Conv 32 → Conv 64, 3×3 kernels, ReLU,
