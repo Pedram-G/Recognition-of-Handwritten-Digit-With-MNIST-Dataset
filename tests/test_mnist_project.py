@@ -121,3 +121,48 @@ def test_predict_digit_with_fake_model():
     assert digit == 3
     assert probabilities.shape == (10,)
     assert probabilities[3] == pytest.approx(0.7)
+
+
+def test_top_confusions_and_error_summary():
+    from mnist_cnn.error_analysis import summarize_errors, top_confusions
+
+    y_true = [9, 9, 9, 4, 7]
+    y_pred = [4, 4, 9, 9, 7]
+    assert top_confusions(y_true, y_pred)[0] == {
+        "true": 9,
+        "predicted": 4,
+        "count": 2,
+    }
+    summary = summarize_errors(y_true, y_pred)
+    assert summary["errors"] == 3
+    assert summary["errors_by_true_class"]["9"] == 2
+
+
+def test_multiseed_summarize_sample_std():
+    from mnist_cnn.multiseed import summarize
+
+    result = summarize([0.99, 0.98, 1.0])
+    assert result["mean"] == pytest.approx(0.99)
+    assert result["sample_std"] == pytest.approx(0.01)
+
+
+def test_overlay_heatmap_shape():
+    from mnist_cnn.gradcam import overlay_heatmap
+
+    image = np.zeros((28, 28), dtype=np.float32)
+    heatmap = np.linspace(0, 1, 49, dtype=np.float32).reshape(7, 7)
+    overlay = overlay_heatmap(image, heatmap)
+    assert overlay.shape == (28, 28, 3)
+    assert overlay.dtype == np.uint8
+
+
+def test_gradcam_heatmap_range():
+    pytest.importorskip("keras")
+    from mnist_cnn.gradcam import make_gradcam_heatmap
+    from mnist_cnn.models import ARCHITECTURES, build_model
+
+    model = build_model("case_2", ARCHITECTURES["case_2"])
+    heatmap, pred = make_gradcam_heatmap(model, np.zeros((1, 28, 28, 1), np.float32))
+    assert heatmap.shape == (11, 11)
+    assert 0.0 <= heatmap.min() <= heatmap.max() <= 1.0
+    assert 0 <= pred <= 9

@@ -1,0 +1,41 @@
+{
+  "architecture": "case_2",
+  "protocol": {
+    "epochs": 15,
+    "batch_size": 100,
+    "validation_split": 0.2,
+    "seeds": [
+      42,
+      1,
+      7
+    ]
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "best_val_accuracy": 0.991167,
+      "test_loss": 0.027104,
+      "test_accuracy": 0.992
+    },
+    {
+      "seed": 1,
+      "best_val_accuracy": 0.992167,
+      "test_loss": 0.026879,
+      "test_accuracy": 0.9916
+    },
+    {
+      "seed": 7,
+      "best_val_accuracy": 0.991667,
+      "test_loss": 0.030658,
+      "test_accuracy": 0.9899
+    }
+  ],
+  "best_val_accuracy": {
+    "mean": 0.991667,
+    "sample_std": 0.0005
+  },
+  "test_accuracy": {
+    "mean": 0.991167,
+    "sample_std": 0.001115
+  }
+}
