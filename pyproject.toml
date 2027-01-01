@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mnist-cnn-architecture-comparison"
-version = "1.0.0"
+version = "1.1.0"
 description = "CNN architecture comparison on MNIST: six variants (pooling, dropout, dense layer) trained under one reproducible protocol; best test accuracy 99.20%."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,11 +23,21 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.8",
 ]
+onnx = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "tf2onnx>=1.16",
+]
+demo = [
+    "gradio>=4.0",
+]
 
 [project.scripts]
 mnist-train = "mnist_cnn.train:main"
 mnist-train-best = "mnist_cnn.train_best:main"
 mnist-predict = "mnist_cnn.predict:main"
+mnist-multiseed = "mnist_cnn.multiseed:main"
+mnist-export-onnx = "mnist_cnn.onnx_tools:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

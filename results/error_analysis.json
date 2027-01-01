@@ -1,0 +1,71 @@
+{
+  "n": 10000,
+  "errors": 80,
+  "error_rate": 0.008,
+  "top_confusions": [
+    {
+      "true": 9,
+      "predicted": 4,
+      "count": 8
+    },
+    {
+      "true": 2,
+      "predicted": 7,
+      "count": 7
+    },
+    {
+      "true": 5,
+      "predicted": 3,
+      "count": 5
+    },
+    {
+      "true": 6,
+      "predicted": 0,
+      "count": 4
+    },
+    {
+      "true": 8,
+      "predicted": 0,
+      "count": 4
+    },
+    {
+      "true": 9,
+      "predicted": 7,
+      "count": 4
+    },
+    {
+      "true": 7,
+      "predicted": 2,
+      "count": 3
+    },
+    {
+      "true": 9,
+      "predicted": 5,
+      "count": 3
+    },
+    {
+      "true": 3,
+      "predicted": 5,
+      "count": 3
+    },
+    {
+      "true": 7,
+      "predicted": 1,
+      "count": 2
+    }
+  ],
+  "errors_by_true_class": {
+    "0": 1,
+    "1": 2,
+    "2": 10,
+    "3": 7,
+    "4": 2,
+    "5": 12,
+    "6": 8,
+    "7": 7,
+    "8": 11,
+    "9": 20
+  },
+  "mean_confidence_correct": 0.996608,
+  "mean_confidence_errors": 0.777674
+}

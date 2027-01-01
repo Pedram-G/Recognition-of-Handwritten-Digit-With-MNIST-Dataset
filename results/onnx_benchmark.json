@@ -1,0 +1,16 @@
+{
+  "single_image": {
+    "batch_size": 1,
+    "max_probability_difference": 7.077671781985373e-16,
+    "keras_ms_per_batch": 76.352,
+    "onnx_ms_per_batch": 10.435,
+    "repeats": 50
+  },
+  "batch_100": {
+    "batch_size": 100,
+    "max_probability_difference": 2.384185791015625e-07,
+    "keras_ms_per_batch": 84.106,
+    "onnx_ms_per_batch": 19.857,
+    "repeats": 20
+  }
+}
